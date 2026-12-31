@@ -1,0 +1,14 @@
+# Raw records contain full abstracts, which publishers may own, so they stay off GitHub
+data/*
+!data/overrides.json
+!data/hand-check-200.csv
+# Working notes
+plans/
+# One-off analysis scripts
+scripts/pull.mjs
+scripts/measure.mjs
+scripts/measure.py
+scripts/analyse.mjs
+scripts/size.mjs
+scripts/explore.mjs
+scripts/sample.mjs

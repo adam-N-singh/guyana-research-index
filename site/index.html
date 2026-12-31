@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-GY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guyana Research Index</title><meta name="description" content="Search 6,151 articles, theses, books and reports about Guyana."><meta name="theme-color" content="#114b3c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23114b3c' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23fff' d='M3 4h10v2H3zm0 3.5h10v2H3z'/%3E%3Cpath fill='%23f2c14e' d='M3 11h10v2H3z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"><link rel="preload" href="records.js" as="script"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><a class="name" href="index.html">Guyana Research Index</a><nav aria-label="Main"><a href="index.html" aria-current="page">Search</a><a href="subjects/index.html">Subjects</a><a href="about.html">About</a></nav></div></header>
+
+<main id="main"><section class="find"><div class="wrap">
+<h1>Find research about Guyana</h1>
+<p class="lede">Search 6,151 articles, theses, books and reports, from the 1600s to today.</p>
+<form id="form" role="search"><label for="q">Words in the title</label>
+<div class="field"><input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="mangrove, sugar"><button type="submit">Search</button></div>
+<label class="check"><input type="checkbox" id="deep"> <span>Also search abstracts <small>(downloads about 0.7 MB once)</small></span></label></form>
+<div class="loading" id="loading" hidden><p id="loading-text" role="status">The search did not load.</p><p><button type="button" id="retry" onclick="location.reload()">Try again</button><a href="subjects/index.html">Browse by subject</a></p></div>
+<div class="years" id="years" hidden><button type="button" class="skip" id="to-results" hidden>Skip to results</button><p id="years-label">Choose a decade</p><div class="slats" id="slats" role="group" aria-labelledby="years-label"></div></div>
+</div></section>
+<noscript><div class="wrap"><p class="note">Search needs JavaScript. You can still <a href="subjects/index.html">browse every record by subject</a>.</p></div></noscript>
+<div class="wrap cols" id="app" hidden>
+<details class="filters" id="filters"><summary>Filters <span id="fcount"></span></summary><div>
+<label for="subject">Subject</label><select id="subject"><option value="">All subjects</option><option value="caribbean-history-culture">Caribbean history, culture and politics</option><option value="history">Colonial history and archaeology</option><option value="politics">Government, politics and borders</option><option value="law">Law</option><option value="economy">Economy and development</option><option value="business">Business, work and tourism</option><option value="education">Education</option><option value="society">Society and family life</option><option value="migration">Migration and diaspora</option><option value="indigenous">Indigenous peoples</option><option value="language-arts">Language, books and the arts</option><option value="religion">Religion</option><option value="health">Health and medicine</option><option value="infectious-disease">Infectious disease</option><option value="mental-health">Mental health and psychology</option><option value="farming">Farming, food and fisheries</option><option value="plants">Plants and fungi</option><option value="animals">Animals and insects</option><option value="forests">Forests and conservation</option><option value="coast-climate">Coast, rivers and climate</option><option value="mining-geology">Mining and geology</option><option value="energy-engineering">Energy, engineering and technology</option><option value="other">Other subjects</option></select>
+<label for="type">Type</label><select id="type"><option value="">All types</option><option value="article">Article</option><option value="thesis">Thesis</option><option value="book">Book</option><option value="chapter">Book chapter</option><option value="report">Report</option><option value="review">Book review</option><option value="conference">Conference paper</option><option value="dataset">Dataset</option><option value="reference">Reference entry</option><option value="other">Other</option></select>
+<fieldset><legend>Years</legend><label for="from">From</label><input id="from" type="number" inputmode="numeric" min="1600" max="2100"><label for="to">To</label><input id="to" type="number" inputmode="numeric" min="1600" max="2100"></fieldset>
+<label class="check"><input type="checkbox" id="free"> <span>Listed as free to read</span></label>
+<button type="button" id="clear">Clear filters</button></div></details>
+<section aria-label="Results"><div class="top"><p id="status" role="status" tabindex="-1"></p><div><label for="sort">Sort by</label><select id="sort"><option value="best">Best match</option><option value="new">Newest</option><option value="old">Oldest</option></select></div></div>
+<ol id="results" class="records"></ol><button type="button" id="more" hidden></button></section></div></main>
+<footer><div class="wrap"><p>Records come from <a href="https://openalex.org">OpenAlex</a>, collected 30 December 2026. This site links to research and does not host it.</p></div></footer>
+<script src="app.js" onerror="document.getElementById('loading').hidden=false"></script></body></html>
