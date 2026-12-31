@@ -2,10 +2,10 @@
 data/*
 !data/overrides.json
 !data/hand-check-200.csv
+!data/summary.json
 # Working notes
 plans/
 # One-off analysis scripts
-scripts/pull.mjs
 scripts/measure.mjs
 scripts/measure.py
 scripts/analyse.mjs

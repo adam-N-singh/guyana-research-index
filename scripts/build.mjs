@@ -1,6 +1,9 @@
 // Builds the static site into site/. No dependencies: node scripts/build.mjs
 import fs from 'fs';import crypto from 'crypto';import zlib from 'zlib';import {norm,abs} from './clean.mjs';import {SUBJECTS,TYPES,subjectOf} from './subjects.mjs';
-const R=new URL("../",import.meta.url),out=new URL("site/",R),COLLECTED="30 December 2026",NAME="Guyana Research Index",HOME="/guyana-research-index/";
+const R=new URL("../",import.meta.url),out=new URL("site/",R),NAME="Guyana Research Index",HOME="/guyana-research-index/";
+const day=f=>JSON.parse(fs.readFileSync(new URL("data/"+f,R),"utf8")).collected,WHEN=day("works-meta.json");
+if(day("summary.json")>WHEN){console.error(`The records on this computer are from ${WHEN}, older than the live site (${day("summary.json")}). Run node scripts/refresh.mjs first. The site was not changed.`);process.exit(1)}
+const COLLECTED=new Date(WHEN).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
 const FORM=(()=>{let f;try{f=JSON.parse(fs.readFileSync(new URL("site.config.json",R),"utf8").replace(/^\uFEFF/,"")).reportForm||""}catch(e){console.error("site.config.json is missing or is not valid JSON: "+e.message);process.exit(1)}
  if(f&&!(/^https:\/\/\S+$/.test(f)&&f.includes("RECORDID"))){console.error("reportForm in site.config.json must be the full https address from the setup script, including RECORDID. The site was not changed.");process.exit(1)}return f})();
 // Same rule as reportUrl in src/app.js
@@ -78,7 +81,7 @@ put("about.html",page({title:`About | ${NAME}`,desc:"Where the records come from
 <main id="main" class="wrap text"><h1>About the finder</h1>
 <p>Research about Guyana is spread across journals, universities and archives around the world. This site puts ${n(total)} records in one place so you can see what exists and go to the source.</p>
 <h2>Where the records come from</h2><p>All of them come from OpenAlex, a free index of research. They were collected on ${COLLECTED} by looking for Guyana or British Guiana in the title. Duplicates and records about French Guiana and other places were removed.</p>
-<h2>What to expect</h2><ul><li>A few records may still be about somewhere else. In a check of 200, 195 were clearly about Guyana.</li><li>${n(nFree)} records are listed as free to read. Some of those links may be out of date or blocked.</li><li>Only ${n(nAbs)} records have an abstract, so searching abstracts will not reach the rest.</li><li>Older records may use colonial names or language that is offensive today. Titles are shown as published.</li></ul>
+<h2>What to expect</h2><ul><li>A few records may still be about somewhere else. In a check of 200 in December 2026, 195 were clearly about Guyana.</li><li>${n(nFree)} records are listed as free to read. Some of those links may be out of date or blocked.</li><li>Only ${n(nAbs)} records have an abstract, so searching abstracts will not reach the rest.</li><li>Older records may use colonial names or language that is offensive today. Titles are shown as published.</li></ul>
 <h2>What is missing</h2><p>Work that never mentions Guyana in its title is not here. Many University of Guyana theses and papers are also missing. You can look through them on the <a href="https://researchandinnovation.uog.edu.gy/category/research-post/">university's research site</a>.</p>
 ${FORM?`<h2>Found a mistake?</h2><p>Choose “Report a mistake” under any record. It opens a short form on Google with the record already filled in. You do not need to give your name or email. A person reads each report before anything changes.</p>
 `:""}<h2>How search works</h2><p>Search runs on your own device, and this site does not record what you type. A result must match every word you enter. Common spellings such as Makushi and Macushi are treated as the same word.</p></main>`}));

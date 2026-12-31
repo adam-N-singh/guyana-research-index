@@ -1,0 +1,45 @@
+# Downloads the latest records on the 5th of each month, rebuilds the site and publishes it.
+# Needs the OPENALEX_KEY secret. Stops without touching the live site if a count changes by more than 10%.
+name: Monthly refresh
+on:
+  schedule:
+    - cron: "23 9 5 * *" # 5:23 am in Guyana
+  workflow_dispatch:
+    inputs:
+      accept_big_change:
+        description: Accept a change of more than 10%
+        type: boolean
+        default: false
+permissions:
+  contents: write # save the rebuilt site
+  actions: write # start the publishing job
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Download, check and rebuild
+        run: node scripts/refresh.mjs
+        env:
+          OPENALEX_KEY: ${{ secrets.OPENALEX_KEY }}
+          ACCEPT_BIG_CHANGE: ${{ inputs.accept_big_change || false }}
+      - name: Save the rebuilt site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site data/summary.json
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -m "Refresh the records"
+          git push
+      # GitHub does not start other jobs from a push made by a job, so publishing is started here
+      - name: Publish
+        run: gh workflow run publish.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
