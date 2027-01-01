@@ -23,8 +23,11 @@ const FG=/kourou|cayenne|maroni|sinnamary|nouragues|saint laurent|petit saut|lar
 const strip=t=>{let why=null;for(const[n,r]of NOT){const u=t.replace(r," ");if(u!==t)why??=n;t=u}return[t,why]};
 const GENERIC=/^(the )?(british )?(guyana|guiana)( guy)?( (the )?co ?operative republic( of)?( guyana)?)?( cooperative republic of)?( statistical appendix| selected issues| suriname| overview| introduction| country profile)?[ .0-9]*$/;
 const OV=loadOverrides(),ovOf=w=>OV[w.id.replace("https://openalex.org/","")];
+// Publishers left out. 10.83842: a batch that reuses a few templated titles and is dated 2002 to 2008; the two looked up were first registered in December 2026
+const DOUBTFUL=/^(https:\/\/doi\.org\/)?10\.83842\//i;
 function judge(w){const o=ovOf(w);if(o)return[o.decision||"kept",o.reason];const t=norm(w.title),a=norm(abs(w));
  if(!(w.title||"").trim())return["removed","No title"];
+ if(DOUBTFUL.test(w.doi||""))return["removed","Doubtful publisher"];
  if(/[\u0400-\u04ff\u0590-\u06ff\u3040-\u9fff\uac00-\ud7af]/.test(w.title)&&!HAS.test(t))return /Гайан|Гвиан|圭亚那|蓋亞那|ガイアナ|가이아나/.test(w.title)||HAS.test(strip(a)[0])?["kept","non-Latin title"]:["removed","Not Guyana: other"];
  if(["paratext","peer-review","erratum","supplementary-materials"].includes(w.type))return["removed","Not a research work"];
  if(/^occurrence download|^gnss data/.test(t))return["removed","Automatic data export"];
