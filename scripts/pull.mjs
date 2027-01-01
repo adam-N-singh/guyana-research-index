@@ -1,4 +1,4 @@
-// Downloads every record with Guyana or British Guiana in the title into data/works.json.
+// Downloads every record with Guyana, Guyanese, British Guiana or a distinctly Guyanese place in the title into data/works.json.
 // Uses OPENALEX_KEY if it is set. Stops without changing anything if the download is incomplete.
 import fs from 'fs';
 
@@ -6,6 +6,11 @@ const DATA = new URL("../data/", import.meta.url);
 const KEY = (process.env.OPENALEX_KEY || "").trim();
 const SIZE = 200;
 const FIELDS = "id,title,publication_year,type,open_access,best_oa_location,primary_topic,abstract_inverted_index,doi,cited_by_count,language";
+// Places left out because most matches are about something else: Lethem (the novelist), Leguan (German for iguana),
+// Cuyuni (mostly Venezuela), Barima (mostly Ghana), Georgetown and Linden (many other towns)
+const ALSO = ['"british guiana"', '"british guayana"', '"britisch guiana"', '"guyane anglaise"', '"guiana inglesa"', '"guayana inglesa"', '"guayana esequiba"',
+  "guyanese", "berbice", "demerara", "demerary", "essequibo", "esequibo", "essequebo", "rupununi", "iwokrama", "kaieteur", "pakaraima", "kanuku", "konashen",
+  "corentyne", "courantyne", "mazaruni", "potaro", "pomeroon", "mahaica", "mahaicony", "mabaruma", "bartica", "jonestown"];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 class Stop extends Error {}
 let left = null; // today's remaining OpenAlex allowance, in US dollars
@@ -48,7 +53,7 @@ async function all(filter) {
 
 try {
   if (process.env.GITHUB_ACTIONS && !KEY) throw new Stop("There is no OpenAlex key. In this project's Settings, open Secrets and variables, then Actions, and add it as OPENALEX_KEY.");
-  const records = new Map([...await all("title.search:guyana"), ...await all('title.search:"british guiana"')]);
+  const records = new Map([...await all("title.search:guyana"), ...await all("title.search:" + ALSO.join("|"))]);
   if (!records.size) throw new Stop("OpenAlex returned no records.");
   // Always in the same order, so the same records always give the same site
   fs.writeFileSync(new URL("works.json", DATA), JSON.stringify([...records.values()].sort((a, b) => a.id < b.id ? -1 : 1)));

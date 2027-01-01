@@ -2,7 +2,7 @@
 
 Search more than 6,000 articles, theses, books and reports about Guyana in one place: https://adam-n-singh.github.io/guyana-research-index/
 
-Records come from [OpenAlex](https://openalex.org). The site links to research and does not host it. The "Report a mistake" links stay hidden until the report form is set up (see below).
+Records come from [OpenAlex](https://openalex.org). The site links to research and does not host it. It collects titles that contain Guyana, Guyanese, British Guiana or a distinctly Guyanese place. The list of places is at the top of `scripts/pull.mjs`. The "Report a mistake" links stay hidden until the report form is set up (see below).
 
 ## Update the live site
 
